@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rocha & Asociados | Firma de Abogados</title>
+<style>
+  /* ===========================
+     VARIABLES Y RESET GENERAL
+     =========================== */
+  :root{
+    --azul-oscuro: #0E2238;
+    --azul-medio: #1B3A5C;
+    --dorado: #B8965A;
+    --gris: #5C6670;
+    --gris-claro: #EDEDE9;
+    --blanco: #FAFAF8;
+    --texto: #2B2F33;
+    --serif: Georgia, 'Times New Roman', Times, serif;
+    --sans: 'Helvetica Neue', Arial, sans-serif;
+  }
+
+  *{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+  }
+
+  html{
+    scroll-behavior: smooth;
+  }
+
+  body{
+    font-family: var(--sans);
+    color: var(--texto);
+    background: var(--blanco);
+    line-height: 1.6;
+  }
+
+  img, picture{
+    max-width:100%;
+    display:block;
+  }
+
+  a{
+    text-decoration:none;
+    color:inherit;
+  }
+
+  section{
+    padding: 5rem 1.5rem;
+  }
+
+  .contenedor{
+    max-width: 1140px;
+    margin: 0 auto;
+  }
+
+  .eyebrow{
+    font-family: var(--sans);
+    font-size: 0.78rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--dorado);
+    font-weight: 600;
+    margin-bottom: 0.8rem;
+    display:block;
+  }
+
+  h1, h2, h3, h4{
+    font-family: var(--serif);
+    font-weight: 400;
+    color: var(--azul-oscuro);
+    line-height: 1.2;
+  }
+
+  h2{
+    font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+    margin-bottom: 1rem;
+  }
+
+  .lead{
+    color: var(--gris);
+    max-width: 640px;
+    font-size: 1.05rem;
+  }
+
+  /* ===========================
+     ENCABEZADO / HEADER
+     =========================== */
+  header{
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: var(--azul-oscuro);
+    color: var(--blanco);
+    border-bottom: 1px solid rgba(184,150,90,0.35);
+  }
+
+  .barra-nav{
+    max-width: 1140px;
+    margin: 0 auto;
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    padding: 1rem 1.5rem;
+  }
+
+  .logo{
+    font-family: var(--serif);
+    font-size: 1.35rem;
+    letter-spacing: 0.04em;
+    display:flex;
+    align-items:center;
+    gap: 0.6rem;
+  }
+
+  .logo .marca-icono{
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--dorado);
+    border-radius: 50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size: 0.95rem;
+    color: var(--dorado);
+    font-family: var(--serif);
+    flex-shrink:0;
+  }
+
+  .logo small{
+    display:block;
+    font-family: var(--sans);
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--dorado);
+    margin-top: 2px;
+  }
+
+  nav ul{
+    display:flex;
+    gap: 2rem;
+    list-style:none;
+  }
+
+  nav a{
+    font-size: 0.92rem;
+    letter-spacing: 0.03em;
+    position: relative;
+    padding-bottom: 4px;
+    transition: color 0.25s ease;
+  }
+
+  nav a::after{
+    content:"";
+    position:absolute;
+    left:0; bottom:0;
+    width:0%;
+    height:1px;
+    background: var(--dorado);
+    transition: width 0.3s ease;
+  }
+
+  nav a:hover{
+    color: var(--dorado);
+  }
+
+  nav a:hover::after{
+    width:100%;
+  }
+
+  /* Botón menú móvil */
+  .menu-toggle{
+    display:none;
+    flex-direction:column;
+    gap:5px;
+    background:none;
+    border:none;
+    cursor:pointer;
+    padding: 0.4rem;
+  }
+
+  .menu-toggle span{
+    width: 24px;
+    height: 2px;
+    background: var(--blanco);
+    display:block;
+  }
+
+  /* ===========================
+     HERO
+     =========================== */
+  .hero{
+    background: linear-gradient(160deg, var(--azul-oscuro) 0%, var(--azul-medio) 100%);
+    color: var(--blanco);
+    padding: 6rem 1.5rem 5rem;
+    position: relative;
+    overflow:hidden;
+  }
+
+  .hero::before{
+    /* Línea decorativa que evoca el "artículo" legal / sección de un código */
+    content:"";
+    position:absolute;
+    top:0; right:8%;
+    width:1px;
+    height:100%;
+    background: linear-gradient(to bottom, transparent, rgba(184,150,90,0.4), transparent);
+  }
+
+  .hero-contenido{
+    max-width: 1140px;
+    margin: 0 auto;
+    max-width: 680px;
+  }
+
+  .hero h1{
+    color: var(--blanco);
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    margin-bottom: 1.2rem;
+  }
+
+  .hero h1 em{
+    font-style: italic;
+    color: var(--dorado);
+  }
+
+  .hero p.lead{
+    color: rgba(250,250,248,0.78);
+    font-size: 1.1rem;
+    margin-bottom: 2.2rem;
+  }
+
+  .btn{
+    display:inline-block;
+    padding: 0.95rem 2.2rem;
+    font-size: 0.95rem;
+    letter-spacing: 0.05em;
+    border: 1px solid var(--dorado);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    background: transparent;
+    color: var(--blanco);
+    font-family: var(--sans);
+  }
+
+  .btn-dorado{
+    background: var(--dorado);
+    color: var(--azul-oscuro);
+    border-color: var(--dorado);
+    font-weight:600;
+  }
+
+  .btn-dorado:hover{
+    background: transparent;
+    color: var(--dorado);
+  }
+
+  .btn-contorno:hover{
+    background: var(--dorado);
+    color: var(--azul-oscuro);
+  }
+
+  .grupo-botones{
+    display:flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .hero-numeros{
+    display:flex;
+    gap: 3rem;
+    margin-top: 3.5rem;
+    flex-wrap: wrap;
+  }
+
+  .hero-numeros div span{
+    display:block;
+    font-family: var(--serif);
+    font-size: 2rem;
+    color: var(--dorado);
+  }
+
+  .hero-numeros div small{
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(250,250,248,0.6);
+  }
+
+  /* ===========================
+     QUIÉNES SOMOS
+     =========================== */
+  .quienes-somos{
+    background: var(--blanco);
+  }
+
+  .qs-grid{
+    display:grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: 3.5rem;
+    align-items:start;
+  }
+
+  .qs-texto p{
+    margin-bottom: 1.2rem;
+    color: var(--texto);
+  }
+
+  .mision-vision{
+    display:grid;
+    gap: 1.5rem;
+  }
+
+  .mv-tarjeta{
+    border-left: 3px solid var(--dorado);
+    padding: 1.4rem 1.6rem;
+    background: var(--gris-claro);
+  }
+
+  .mv-tarjeta h3{
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .mv-tarjeta p{
+    color: var(--gris);
+    font-size: 0.96rem;
+  }
+
+  /* ===========================
+     ÁREAS DE PRÁCTICA
+     =========================== */
+  .areas{
+    background: var(--azul-oscuro);
+    color: var(--blanco);
+  }
+
+  .areas .eyebrow{
+    color: var(--dorado);
+  }
+
+  .areas h2{
+    color: var(--blanco);
+  }
+
+  .areas .lead{
+    color: rgba(250,250,248,0.65);
+  }
+
+  .areas-grid{
+    margin-top: 3rem;
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .area-tarjeta{
+    background: var(--azul-oscuro);
+    padding: 2.4rem 1.8rem;
+    transition: background 0.3s ease;
+  }
+
+  .area-tarjeta:hover{
+    background: var(--azul-medio);
+  }
+
+  .area-num{
+    font-family: var(--serif);
+    font-size: 0.85rem;
+    color: var(--dorado);
+    letter-spacing: 0.15em;
+    display:block;
+    margin-bottom: 1rem;
+  }
+
+  .area-tarjeta h3{
+    color: var(--blanco);
+    font-size: 1.2rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .area-tarjeta p{
+    color: rgba(250,250,248,0.6);
+    font-size: 0.92rem;
+  }
+
+  /* ===========================
+     EQUIPO JURÍDICO
+     =========================== */
+  .equipo{
+    background: var(--gris-claro);
+  }
+
+  .equipo-grid{
+    margin-top: 3rem;
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
+
+  .miembro{
+    text-align:center;
+  }
+
+  .foto-marcador{
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background: var(--azul-medio);
+    border: 1px solid var(--dorado);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color: var(--dorado);
+    font-family: var(--serif);
+    font-size: 0.8rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+  }
+
+  .miembro h3{
+    font-size: 1.05rem;
+    margin-bottom: 0.2rem;
+  }
+
+  .miembro p{
+    color: var(--dorado);
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  /* ===========================
+     CONTACTO
+     =========================== */
+  .contacto{
+    background: var(--blanco);
+  }
+
+  .contacto-grid{
+    display:grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 3.5rem;
+    margin-top: 3rem;
+  }
+
+  .info-contacto p{
+    margin-bottom: 1.2rem;
+    color: var(--gris);
+  }
+
+  .info-contacto strong{
+    display:block;
+    color: var(--azul-oscuro);
+    font-family: var(--serif);
+    font-size: 1.05rem;
+    margin-bottom: 0.2rem;
+  }
+
+  form{
+    display:grid;
+    gap: 1.2rem;
+  }
+
+  .campo{
+    display:flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  label{
+    font-size: 0.82rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--azul-oscuro);
+    font-weight: 600;
+  }
+
+  input, textarea{
+    border: 1px solid #D6D2C9;
+    background: var(--blanco);
+    padding: 0.85rem 1rem;
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    color: var(--texto);
+    transition: border-color 0.25s ease;
+  }
+
+  input:focus, textarea:focus{
+    outline: none;
+    border-color: var(--dorado);
+  }
+
+  textarea{
+    resize: vertical;
+    min-height: 130px;
+  }
+
+  .form-boton{
+    background: var(--azul-oscuro);
+    color: var(--blanco);
+    border: 1px solid var(--azul-oscuro);
+    padding: 1rem 2rem;
+    font-size: 0.95rem;
+    letter-spacing: 0.05em;
+    cursor:pointer;
+    transition: all 0.3s ease;
+    justify-self: start;
+  }
+
+  .form-boton:hover{
+    background: var(--dorado);
+    border-color: var(--dorado);
+    color: var(--azul-oscuro);
+  }
+
+  .mensaje-confirmacion{
+    margin-top: 1rem;
+    padding: 1rem;
+    border-left: 3px solid var(--dorado);
+    background: var(--gris-claro);
+    font-size: 0.92rem;
+    color: var(--azul-oscuro);
+    display:none;
+  }
+
+  .mensaje-confirmacion.visible{
+    display:block;
+  }
+
+  /* ===========================
+     FOOTER
+     =========================== */
+  footer{
+    background: var(--azul-oscuro);
+    color: rgba(250,250,248,0.7);
+    padding: 3rem 1.5rem 1.5rem;
+  }
+
+  .footer-grid{
+    max-width: 1140px;
+    margin: 0 auto;
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .footer-grid h4{
+    color: var(--blanco);
+    font-size: 1rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .footer-grid p, .footer-grid a{
+    font-size: 0.9rem;
+    color: rgba(250,250,248,0.65);
+    line-height: 1.8;
+  }
+
+  .footer-grid a:hover{
+    color: var(--dorado);
+  }
+
+  .footer-final{
+    max-width: 1140px;
+    margin: 1.5rem auto 0;
+    text-align:center;
+    font-size: 0.82rem;
+    color: rgba(250,250,248,0.45);
+    letter-spacing: 0.04em;
+  }
+
+  /* ===========================
+     RESPONSIVE
+     =========================== */
+  @media (max-width: 900px){
+    .qs-grid, .contacto-grid{
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+    .areas-grid{
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .equipo-grid{
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .footer-grid{
+      grid-template-columns: 1fr;
+      gap: 1.8rem;
+    }
+  }
+
+  @media (max-width: 680px){
+    nav{
+      position: absolute;
+      top: 100%;
+      left:0;
+      right:0;
+      background: var(--azul-oscuro);
+      border-top: 1px solid rgba(184,150,90,0.25);
+      display:none;
+    }
+    nav.activo{
+      display:block;
+    }
+    nav ul{
+      flex-direction: column;
+      gap:0;
+      padding: 0.5rem 1.5rem 1.5rem;
+    }
+    nav ul li{
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    nav ul li a{
+      display:block;
+      padding: 0.9rem 0;
+    }
+    .menu-toggle{
+      display:flex;
+    }
+    .areas-grid, .equipo-grid{
+      grid-template-columns: 1fr;
+    }
+    .hero-numeros{
+      gap: 2rem;
+    }
+    section{
+      padding: 3.5rem 1.2rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- =======================================================
+       ENCABEZADO
+       ======================================================= -->
+  <header>
+    <div class="barra-nav">
+      <a href="#inicio" class="logo">
+        <span class="marca-icono">V&amp;A</span>
+        <span>
+          Rocha &amp; Asociados
+          <small>Firma de Abogados</small>
+        </span>
+      </a>
+
+      <button class="menu-toggle" id="botonMenu" aria-label="Abrir menú de navegación" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav id="navPrincipal">
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#quienes-somos">Quiénes Somos</a></li>
+          <li><a href="#areas">Áreas de Práctica</a></li>
+          <li><a href="#equipo">Equipo</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =======================================================
+       HERO / SECCIÓN PRINCIPAL
+       ======================================================= -->
+  <section class="hero" id="inicio">
+    <div class="hero-contenido">
+      <span class="eyebrow">Asesoría Jurídica Integral</span>
+      <h1>Defendemos sus intereses con <em>rigor</em>, ética y experiencia comprobada</h1>
+      <p class="lead">
+        Acompañamos a personas naturales y empresas en la toma de decisiones legales
+        estratégicas, brindando soluciones jurídicas sólidas, claras y orientadas a resultados.
+      </p>
+      <div class="grupo-botones">
+        <a href="#contacto" class="btn btn-dorado">Solicitar Consulta</a>
+        <a href="#areas" class="btn btn-contorno">Ver Áreas de Práctica</a>
+      </div>
+
+      <div class="hero-numeros">
+        <div>
+          <span>20+</span>
+          <small>Años de Experiencia</small>
+        </div>
+        <div>
+          <span>500+</span>
+          <small>Casos Atendidos</small>
+        </div>
+        <div>
+          <span>6</span>
+          <small>Áreas de Especialización</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================
+       QUIÉNES SOMOS
+       ======================================================= -->
+  <section class="quienes-somos" id="quienes-somos">
+    <div class="contenedor">
+      <span class="eyebrow">Nuestra Firma</span>
+      <h2>Quiénes Somos</h2>
+
+      <div class="qs-grid">
+        <div class="qs-texto">
+          <p>
+            Rocha &amp; Asociados es una firma de abogados con más de dos décadas de trayectoria,
+            comprometida con brindar acompañamiento jurídico cercano, transparente y de alto nivel
+            técnico a clientes particulares, emprendedores y empresas de distintos sectores.
+          </p>
+          <p>
+            Nuestro equipo está conformado por profesionales especializados en diversas ramas del
+            derecho, lo que nos permite ofrecer un servicio integral, ágil y adaptado a las
+            necesidades específicas de cada cliente.
+          </p>
+          <p>
+            Creemos que la confianza se construye con claridad, comunicación constante y resultados
+            consistentes. Por ello, cada caso es analizado con la rigurosidad que merece, sin perder
+            de vista el componente humano detrás de cada situación legal.
+          </p>
+        </div>
+
+        <div class="mision-vision">
+          <div class="mv-tarjeta">
+            <h3>Misión</h3>
+            <p>
+              Brindar servicios jurídicos de excelencia que protejan los derechos e intereses de
+              nuestros clientes, mediante asesoría especializada, ética profesional y soluciones
+              efectivas y oportunas.
+            </p>
+          </div>
+          <div class="mv-tarjeta">
+            <h3>Visión</h3>
+            <p>
+              Ser reconocidos como una firma referente en el ámbito jurídico, destacándonos por la
+              confianza de nuestros clientes, la solidez de nuestro equipo y el compromiso constante
+              con la justicia y la integridad.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================
+       ÁREAS DE PRÁCTICA
+       ======================================================= -->
+  <section class="areas" id="areas">
+    <div class="contenedor">
+      <span class="eyebrow">Especialidades</span>
+      <h2>Áreas de Práctica</h2>
+      <p class="lead">
+        Ofrecemos un acompañamiento legal especializado en las siguientes ramas del derecho,
+        adaptado a las necesidades de personas naturales y organizaciones.
+      </p>
+
+      <div class="areas-grid">
+        <article class="area-tarjeta">
+          <span class="area-num">Art. 01</span>
+          <h3>Derecho Corporativo</h3>
+          <p>
+            Constitución de sociedades, fusiones, adquisiciones, contratos comerciales y
+            gobierno corporativo para empresas de todos los tamaños.
+          </p>
+        </article>
+
+        <article class="area-tarjeta">
+          <span class="area-num">Art. 02</span>
+          <h3>Derecho Laboral</h3>
+          <p>
+            Asesoría en contratación, despidos, negociación colectiva y resolución de
+            conflictos entre empleadores y trabajadores.
+          </p>
+        </article>
+
+        <article class="area-tarjeta">
+          <span class="area-num">Art. 03</span>
+          <h3>Derecho Civil</h3>
+          <p>
+            Representación en procesos de familia, sucesiones, contratos civiles y
+            responsabilidad civil ante reclamaciones particulares.
+          </p>
+        </article>
+
+        <article class="area-tarjeta">
+          <span class="area-num">Art. 04</span>
+          <h3>Derecho Administrativo</h3>
+          <p>
+            Trámites ante entidades públicas, contratación estatal, procesos administrativos
+            y defensa frente a actuaciones del Estado.
+          </p>
+        </article>
+
+        <article class="area-tarjeta">
+          <span class="area-num">Art. 05</span>
+          <h3>Derecho Tecnológico</h3>
+          <p>
+            Asesoría en contratos digitales, comercio electrónico, propiedad intelectual y
+            regulación de nuevas tecnologías.
+          </p>
+        </article>
+
+        <article class="area-tarjeta">
+          <span class="area-num">Art. 06</span>
+          <h3>Protección de Datos</h3>
+          <p>
+            Cumplimiento normativo en tratamiento de datos personales, políticas de privacidad
+            y auditorías de protección de información.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================
+       EQUIPO JURÍDICO
+       ======================================================= -->
+  <section class="equipo" id="equipo">
+    <div class="contenedor">
+      <span class="eyebrow">Nuestro Equipo</span>
+      <h2>Equipo Jurídico</h2>
+      <p class="lead">
+        Profesionales especializados, comprometidos con brindar acompañamiento legal cercano
+        y de alta calidad.
+      </p>
+
+      <div class="equipo-grid">
+        <div class="miembro">
+          <div class="foto-marcador">Fotografía</div>
+          <h3>Dra. Camila Rocha</h3>
+          <p>Socia Fundadora</p>
+        </div>
+
+        <div class="miembro">
+          <div class="foto-marcador">Fotografía</div>
+          <h3>Dr. Andrés Restrepo</h3>
+          <p>Derecho Corporativo</p>
+        </div>
+
+        <div class="miembro">
+          <div class="foto-marcador">Fotografía</div>
+          <h3>Dra. Laura Méndez</h3>
+          <p>Derecho Laboral</p>
+        </div>
+
+        <div class="miembro">
+          <div class="foto-marcador">Fotografía</div>
+          <h3>Dr. Felipe Torres</h3>
+          <p>Derecho Tecnológico</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================
+       CONTACTO
+       ======================================================= -->
+  <section class="contacto" id="contacto">
+    <div class="contenedor">
+      <span class="eyebrow">Hablemos</span>
+      <h2>Contáctenos</h2>
+      <p class="lead">
+        Escríbanos para programar una consulta inicial. Nuestro equipo se pondrá en contacto
+        a la brevedad posible.
+      </p>
+
+      <div class="contacto-grid">
+        <div class="info-contacto">
+          <p>
+            <strong>Oficina Principal</strong>
+            Calle 93 # 11-45, Oficina 502<br>
+            Bogotá, Colombia
+          </p>
+          <p>
+            <strong>Teléfono</strong>
+            +57 (1) 234 5678
+          </p>
+          <p>
+            <strong>Correo Electrónico</strong>
+            contacto@rochaasociados.com
+          </p>
+          <p>
+            <strong>Horario de Atención</strong>
+            Lunes a Viernes, 8:00 a.m. – 6:00 p.m.
+          </p>
+        </div>
+
+        <form id="formularioContacto" novalidate>
+          <div class="campo">
+            <label for="nombre">Nombre completo</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Ingrese su nombre" required>
+          </div>
+
+          <div class="campo">
+            <label for="correo">Correo electrónico</label>
+            <input type="email" id="correo" name="correo" placeholder="ejemplo@correo.com" required>
+          </div>
+
+          <div class="campo">
+            <label for="telefono">Teléfono</label>
+            <input type="tel" id="telefono" name="telefono" placeholder="Ingrese su número de contacto">
+          </div>
+
+          <div class="campo">
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" placeholder="Describa brevemente su consulta" required></textarea>
+          </div>
+
+          <button type="submit" class="form-boton">Enviar Mensaje</button>
+
+          <div class="mensaje-confirmacion" id="mensajeConfirmacion">
+            Gracias por contactarnos. Hemos recibido su mensaje y un miembro de nuestro equipo
+            se comunicará con usted a la brevedad.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- =======================================================
+       PIE DE PÁGINA
+       ======================================================= -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <h4>Rocha &amp; Asociados</h4>
+        <p>
+          Firma de abogados comprometida con la excelencia jurídica, la ética profesional y
+          la defensa de los intereses de nuestros clientes.
+        </p>
+      </div>
+
+      <div>
+        <h4>Contacto</h4>
+        <p>Calle 93 # 11-45, Oficina 502, Bogotá, Colombia</p>
+        <p>Tel: +57 (1) 234 5678</p>
+        <p>contacto@rochaasociados.com</p>
+      </div>
+
+      <div>
+        <h4>Navegación</h4>
+        <p><a href="#inicio">Inicio</a></p>
+        <p><a href="#quienes-somos">Quiénes Somos</a></p>
+        <p><a href="#areas">Áreas de Práctica</a></p>
+        <p><a href="#contacto">Contacto</a></p>
+      </div>
+    </div>
+
+    <p class="footer-final">
+      &copy; <span id="anioActual"></span> Rocha &amp; Asociados. Todos los derechos reservados.
+    </p>
+  </footer>
+
+  <!-- =======================================================
+       JAVASCRIPT BÁSICO
+       ======================================================= -->
+  <script>
+    // Menú de navegación responsive (mostrar/ocultar en móvil)
+    const botonMenu = document.getElementById('botonMenu');
+    const navPrincipal = document.getElementById('navPrincipal');
+
+    botonMenu.addEventListener('click', function () {
+      const abierto = navPrincipal.classList.toggle('activo');
+      botonMenu.setAttribute('aria-expanded', abierto);
+    });
+
+    // Cerrar el menú móvil al hacer clic en un enlace
+    document.querySelectorAll('#navPrincipal a').forEach(function (enlace) {
+      enlace.addEventListener('click', function () {
+        navPrincipal.classList.remove('activo');
+        botonMenu.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Manejo del formulario de contacto (validación básica y mensaje de confirmación)
+    const formulario = document.getElementById('formularioContacto');
+    const mensajeConfirmacion = document.getElementById('mensajeConfirmacion');
+
+    formulario.addEventListener('submit', function (evento) {
+      evento.preventDefault();
+
+      // Validación nativa del navegador
+      if (!formulario.checkValidity()) {
+        formulario.reportValidity();
+        return;
+      }
+
+      // En un entorno real, aquí se enviarían los datos a un servidor.
+      // Por ahora, se muestra un mensaje de confirmación y se reinicia el formulario.
+      mensajeConfirmacion.classList.add('visible');
+      formulario.reset();
+
+      setTimeout(function () {
+        mensajeConfirmacion.classList.remove('visible');
+      }, 6000);
+    });
+
+    // Año actual dinámico en el pie de página
+    document.getElementById('anioActual').textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
